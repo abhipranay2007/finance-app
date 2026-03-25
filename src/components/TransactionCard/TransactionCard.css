@@ -1,0 +1,96 @@
+.transaction-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-glass);
+    margin-bottom: 10px;
+    transition: all 0.25s ease;
+}
+
+.transaction-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 1px var(--border-focus);
+    background: var(--bg-glass-hover);
+}
+
+.transaction-card.recurring {
+    border-left: 3px solid var(--amber);
+}
+
+.tx-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tx-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.tx-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.tx-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tx-amount {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+}
+
+.tx-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.tx-actions button {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+}
+
+.tx-actions button:hover {
+    color: var(--purple-light);
+    background: var(--bg-glass-strong);
+}
+
+.tx-actions button.delete-btn:hover {
+    color: var(--rose-light);
+    background: var(--rose-bg);
+}
+
+@media (max-width: 600px) {
+    .transaction-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .tx-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

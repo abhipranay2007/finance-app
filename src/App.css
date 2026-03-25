@@ -1,0 +1,73 @@
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--gradient-bg);
+    position: relative;
+}
+
+/* Subtle animated gradient orb in background */
+.app::before {
+    content: '';
+    position: fixed;
+    top: -30%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.03) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 25s ease-in-out infinite;
+}
+
+.app::after {
+    content: '';
+    position: fixed;
+    bottom: -20%;
+    left: -15%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.02) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 30s ease-in-out infinite reverse;
+}
+
+@keyframes orbFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    33% {
+        transform: translate(20px, -15px);
+    }
+
+    66% {
+        transform: translate(-15px, 10px);
+    }
+}
+
+.app-content {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 48px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Light mode background adjustments */
+[data-theme="light"] .app {
+    background: var(--gradient-bg);
+}
+
+[data-theme="light"] .app::before {
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.02) 0%, transparent 70%);
+}
+
+[data-theme="light"] .app::after {
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.015) 0%, transparent 70%);
+}
